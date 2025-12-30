@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SecureBank - Transaction History</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <nav class="navbar">
+        <div class="nav-brand">
+            <span class="logo-icon">🏦</span>
+            <span>SecureBank</span>
+        </div>
+        <div class="nav-menu">
+            <a href="dashboard.html" class="nav-link">Dashboard</a>
+            <a href="transfer.html" class="nav-link">Transfer</a>
+            <a href="transactions.html" class="nav-link active">Transactions</a>
+            <button onclick="logout()" class="btn btn-logout">Logout</button>
+        </div>
+    </nav>
+
+    <div class="page-container">
+        <div class="page-header">
+            <h1>📊 Transaction History</h1>
+            <p>View all your account transactions</p>
+        </div>
+
+        <div class="transactions-container">
+            <div class="card">
+                <div class="card-header">
+                    <h3>All Transactions</h3>
+                    <span class="card-icon">📋</span>
+                </div>
+                <div class="card-body">
+                    <div class="filter-section">
+                        <select id="filter-type" onchange="filterTransactions()">
+                            <option value="all">All Transactions</option>
+                            <option value="Deposit">Deposits</option>
+                            <option value="Withdrawal">Withdrawals</option>
+                            <option value="Transfer">Transfers</option>
+                        </select>
+                    </div>
+
+                    <div id="transactions-list" class="transactions-list">
+                        <p class="no-data">Loading transactions...</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="database.js"></script>
+    <script src="app.js"></script>
+    <script src="transactions.js"></script>
+</body>
+
+</html>

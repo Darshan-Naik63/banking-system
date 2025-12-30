@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SecureBank - Transfer Money</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <nav class="navbar">
+        <div class="nav-brand">
+            <span class="logo-icon">🏦</span>
+            <span>SecureBank</span>
+        </div>
+        <div class="nav-menu">
+            <a href="dashboard.html" class="nav-link">Dashboard</a>
+            <a href="transfer.html" class="nav-link active">Transfer</a>
+            <a href="transactions.html" class="nav-link">Transactions</a>
+            <button onclick="logout()" class="btn btn-logout">Logout</button>
+        </div>
+    </nav>
+
+    <div class="page-container">
+        <div class="page-header">
+            <h1>💸 Transfer Money</h1>
+            <p>Send money to another account securely</p>
+        </div>
+
+        <div class="transfer-container">
+            <div class="card">
+                <div class="card-header">
+                    <h3>Transfer Details</h3>
+                    <span class="card-icon">💳</span>
+                </div>
+                <div class="card-body">
+                    <div class="balance-info">
+                        <p>Available Balance: <strong class="balance-highlight">₹<span
+                                    id="available-balance">0.00</span></strong></p>
+                        <p class="account-info">Your A/C: <span id="my-account-number">-</span></p>
+                    </div>
+
+                    <form id="transferForm">
+                        <div class="form-group">
+                            <label for="to-account">🎯 Recipient Account Number</label>
+                            <input type="text" id="to-account" placeholder="Enter account number (e.g., ACC0000000002)"
+                                required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="transfer-amount">💰 Amount (₹)</label>
+                            <input type="number" id="transfer-amount" min="1" step="0.01"
+                                placeholder="Enter amount to transfer" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="transfer-description">📝 Description</label>
+                            <input type="text" id="transfer-description" placeholder="Payment for..." required>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary btn-large">
+                            <span>Transfer Money</span>
+                        </button>
+                        <div id="transfer-message" class="message"></div>
+                    </form>
+                </div>
+            </div>
+
+            <div class="card tips-card">
+                <div class="card-header">
+                    <h3>Transfer Tips</h3>
+                    <span class="card-icon">💡</span>
+                </div>
+                <div class="card-body">
+                    <ul class="tips-list">
+                        <li>✓ Verify the recipient's account number before transferring</li>
+                        <li>✓ Ensure you have sufficient balance</li>
+                        <li>✓ Double-check the amount before confirming</li>
+                        <li>✓ Keep your transaction receipt for records</li>
+                        <li>✓ Contact support if you notice any issues</li>
+                    </ul>
+
+                    <div class="demo-accounts">
+                        <p><strong>Demo Accounts for Testing:</strong></p>
+                        <p>Account 1: ACC0000000001</p>
+                        <p>Account 2: ACC0000000002</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="database.js"></script>
+    <script src="app.js"></script>
+    <script src="transfer.js"></script>
+</body>
+
+</html>

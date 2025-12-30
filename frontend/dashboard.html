@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SecureBank - Dashboard</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <nav class="navbar">
+        <div class="nav-brand">
+            <span class="logo-icon">🏦</span>
+            <span>SecureBank</span>
+        </div>
+        <div class="nav-menu">
+            <a href="dashboard.html" class="nav-link active">Dashboard</a>
+            <a href="transfer.html" class="nav-link">Transfer</a>
+            <a href="transactions.html" class="nav-link">Transactions</a>
+            <button onclick="logout()" class="btn btn-logout">Logout</button>
+        </div>
+    </nav>
+
+    <div class="dashboard-container">
+        <div class="welcome-section">
+            <h1>Welcome, <span id="user-name">User</span>! 👋</h1>
+            <p class="date-time" id="current-date"></p>
+        </div>
+
+        <div class="cards-grid">
+            <!-- Account Balance Card -->
+            <div class="card balance-card">
+                <div class="card-header">
+                    <h3>Account Balance</h3>
+                    <span class="card-icon">💰</span>
+                </div>
+                <div class="card-body">
+                    <h2 class="balance-amount">₹<span id="balance">0.00</span></h2>
+                    <p class="account-number">A/C: <span id="account-number">-</span></p>
+                    <p class="account-type"><span id="account-type">-</span> Account</p>
+                </div>
+            </div>
+
+            <!-- Quick Actions Card -->
+            <div class="card actions-card">
+                <div class="card-header">
+                    <h3>Quick Actions</h3>
+                    <span class="card-icon">⚡</span>
+                </div>
+                <div class="card-body">
+                    <button onclick="showDepositModal()" class="action-btn">
+                        <span class="action-icon">📥</span>
+                        <span>Deposit</span>
+                    </button>
+                    <button onclick="showWithdrawModal()" class="action-btn">
+                        <span class="action-icon">📤</span>
+                        <span>Withdraw</span>
+                    </button>
+                    <button onclick="window.location.href='transfer.html'" class="action-btn">
+                        <span class="action-icon">💸</span>
+                        <span>Transfer</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Recent Transactions Card -->
+            <div class="card transactions-card">
+                <div class="card-header">
+                    <h3>Recent Transactions</h3>
+                    <span class="card-icon">📊</span>
+                </div>
+                <div class="card-body">
+                    <div id="recent-transactions">
+                        <p class="no-data">Loading transactions...</p>
+                    </div>
+                    <a href="transactions.html" class="view-all-link">View All Transactions →</a>
+                </div>
+            </div>
+
+            <!-- Account Info Card -->
+            <div class="card info-card">
+                <div class="card-header">
+                    <h3>Account Information</h3>
+                    <span class="card-icon">ℹ️</span>
+                </div>
+                <div class="card-body">
+                    <div class="info-row">
+                        <span class="info-label">Email:</span>
+                        <span id="user-email">-</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="info-label">Phone:</span>
+                        <span id="user-phone">-</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="info-label">Status:</span>
+                        <span class="status-badge active" id="account-status">Active</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Deposit Modal -->
+    <div id="depositModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('depositModal')">&times;</span>
+            <h2>💰 Deposit Money</h2>
+            <form id="depositForm">
+                <div class="form-group">
+                    <label for="deposit-amount">Amount (₹)</label>
+                    <input type="number" id="deposit-amount" min="1" step="0.01" placeholder="Enter amount" required>
+                </div>
+                <div class="form-group">
+                    <label for="deposit-description">Description</label>
+                    <input type="text" id="deposit-description" value="Cash deposit" placeholder="Enter description">
+                </div>
+                <button type="submit" class="btn btn-primary">Deposit Money</button>
+                <div id="deposit-message" class="message"></div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Withdraw Modal -->
+    <div id="withdrawModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('withdrawModal')">&times;</span>
+            <h2>💸 Withdraw Money</h2>
+            <form id="withdrawForm">
+                <div class="form-group">
+                    <label for="withdraw-amount">Amount (₹)</label>
+                    <input type="number" id="withdraw-amount" min="1" step="0.01" placeholder="Enter amount" required>
+                </div>
+                <div class="form-group">
+                    <label for="withdraw-description">Description</label>
+                    <input type="text" id="withdraw-description" value="Cash withdrawal"
+                        placeholder="Enter description">
+                </div>
+                <button type="submit" class="btn btn-primary">Withdraw Money</button>
+                <div id="withdraw-message" class="message"></div>
+            </form>
+        </div>
+    </div>
+
+    <script src="database.js"></script>
+    <script src="app.js"></script>
+    <script src="dashboard.js"></script>
+</body>
+
+</html>
